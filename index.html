@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talabalar muvaffaqiyatini tasniflash va klasterlash</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Talabalar muvaffaqiyatini tasniflash va klasterlash</h1>
+<p>KNN, Decision Tree va K-means — tayyor kutubxonalarsiz (sof JavaScript)</p></header>
+<main>
+
+<section><h2>1. Maʼlumotlar</h2>
+<div class="two">
+ <div><h3>Sonli maʼlumotlar (KNN va K-means uchun)</h3><div class="scroll"><table id="tNum"></table></div>
+ <p class="note" id="normNote"></p></div>
+ <div><h3>Soʻzli maʼlumotlar (Decision Tree uchun, alohida baza)</h3><div class="scroll"><table id="tWord"></table></div></div>
+</div></section>
+
+<section><h2>2. Yangi talabani kiritish</h2>
+<div class="form">
+ <label>Haftalik mustaqil oʻqish (soat)<input id="inS" type="number" min="0" value="12"></label>
+ <label>Darslarga davomat (%)<input id="inN" type="number" min="0" value="80"></label>
+ <label>Oʻqish vaqti (soʻzda)<select id="wS"></select></label>
+ <label>Davomat (soʻzda)<select id="wN"></select></label>
+ <button id="btnEval">Baholash</button>
+</div>
+<p class="note">KNN va K-means sonli qiymatlarni, Decision Tree soʻzli qiymatlarni oladi.</p></section>
+
+<section><h2>3. KNN natijasi (k = 3)</h2><div id="knnOut" class="empty">Yangi talabani kiriting va “Baholash” tugmasini bosing.</div></section>
+
+<section><h2>4. Decision Tree natijasi (soʻzli shartlar, chuqurlik ≤ 2)</h2>
+<div id="treeOut"></div></section>
+
+<section><h2>5. K-means (q = 3)</h2>
+<div class="form"><button id="btnStep">Keyingi qadam</button><button id="btnReset" class="alt">Boshidan</button><span id="kmStatus"></span></div>
+<div id="kmOut"></div></section>
+
+<section><h2>6. Nuqtalar grafigi</h2>
+<div id="legend"></div><div class="scroll"><svg id="chart" viewBox="0 0 700 440"></svg></div></section>
+
+<section><h2>7. Hisoblashlarni qoʻlda tekshirish</h2><div id="manual" class="empty">“Baholash” tugmasini bosgandan keyin va K-means kamida bir qadam bajarilgach hisoblar chiqadi.</div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
